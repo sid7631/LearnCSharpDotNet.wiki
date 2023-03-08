@@ -113,3 +113,56 @@ class Program
     }
 }
 </pre>
+
+
+### Methods
+
+#### Create Methods
+A variable is a named area of memory that holds a value of some type. The methods are similar, but instead of holding a value, methods are named blocks of instructions.
+
+The basic syntax for creating a method is as follows:  
+<pre>
+[modifiers] return_type method_name([parameters])
+{
+    // Method body
+}
+</pre>
+
+We’ve already addressed methods. Apart from the WriteLine() method of the Console class we’ve been using to print to the console, we’ve created one method that’s mandatory in all .NET programs:    
+`static void Main(string[] args)
+{
+}`
+
+The static keyword is a modifier, void is the return type, Main is the name of the method, and args is a parameter of type, string[] (an array of string objects).   
+
+Example of a method:    
+<pre>
+using System;
+
+namespace Methods
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            PrintAge(-1);
+        }
+
+        static void PrintAge(int age)
+        {
+            if (age < 0)
+            {
+                return;
+            }
+
+            Console.WriteLine($"Your age is {age}.");
+        }
+    }
+}
+</pre>
+
+
+### Variable Scope
+
+
+[[https://github.com/sid7631/LearnCSharpDotNet/blob/wiki/resources/variable-scope.png|alt=variable scope]]
