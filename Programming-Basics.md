@@ -261,3 +261,81 @@ namespace Enumerations
     }
 }
 </pre>
+
+### Tuples
+A tuple is a set of values enclosed in parentheses:    
+`(int, int) someTuple = (4, 2);`    
+`var someTuple = (4, 2);`
+
+<pre>
+using System;
+
+namespace Tuples
+{
+    class Program
+    {
+        static void Main()
+        {
+            // We can create tuples by explicitly declaring the type
+            (int, int, string) someTuple = (5, 7, "string");
+
+            // Or we can use the var keyword to make our lives easier
+            var someOtherTuple = (7, 2, "string");
+
+            Console.WriteLine(someTuple.Item1);
+            Console.WriteLine(someTuple.Item2);
+
+            // Item3 field now exists because our tuple holds three values
+            Console.WriteLine(someTuple.Item3);
+            Console.WriteLine(someOtherTuple.Item3);
+        }
+    }
+}
+</pre>
+
+Tuple values have this naming by default, but we can also give names to our values explicitly:
+<pre>
+using System;
+
+namespace Tuples
+{
+    class Program
+    {
+        static void Main()
+        {
+            // Using custom names for the tuple fields
+            var someTuple = (Name: "Aidil", Age:25);
+
+            // We can no longer use Item1 and Item2
+            Console.WriteLine($"{someTuple.Name} is {someTuple.Age} years old.");
+        }
+    }
+}
+</pre>
+
+It’s possible to create a tuple without creating a variable for it, instead creating separate variables for its fields:    
+`var (name, age) = ("Aidil", 25);`
+
+ We can create methods that accept a tuple as a parameter:
+<pre>
+using System;
+
+namespace Tuples
+{
+    class Program
+    {
+        static void Main()
+        {
+            PrintTuple((2, 6));
+        }
+
+        // This method accepts a tuple as a parameter
+        static void PrintTuple((int, int) tuple)
+        {
+            Console.WriteLine(tuple.Item1);
+            Console.WriteLine(tuple.Item2);
+        }
+    }
+}
+</pre>
+
