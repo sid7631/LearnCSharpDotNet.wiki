@@ -164,5 +164,15 @@ namespace Methods
 
 ### Variable Scope
 
+There are various scope levels:
+
+* Class scope. Variables declared on the class level can be accessed from any method of this class.
+* Method scope. Variables declared within a method are accessible only within this method.
+* Block scope. Like variables within a method, block-level variables are local to their scope and can’t be accessed from an outside context.
+
 
 [[https://github.com/sid7631/LearnCSharpDotNet/blob/wiki/resources/variable-scope.png|alt=variable scope]]
+
+
+
+
