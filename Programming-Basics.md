@@ -173,6 +173,91 @@ There are various scope levels:
 
 [[https://github.com/sid7631/LearnCSharpDotNet/blob/wiki/resources/variable-scope.png|alt=variable scope]]
 
+### Enumerations
 
+In addition to primitive data types, it’s possible to create enumerations in C#. An enumeration represents a collection of logically related constants.
 
+For example, we want our method to accept a day of the week as a parameter. We have several options:
 
+* We could accept a string value (like "Monday")
+* We could accept an integer that represents the day of the week (like 2)
+* We could use enumerations
+
+<pre>
+enum DayOfWeek : short
+{
+    Monday,
+    Tuesday,
+    Wednesday,
+    Thursday,
+    Friday,
+    Saturday,
+    Sunday
+}
+</pre>
+
+Each element of the enumeration is assigned an integer value, with the first element valued at 0, the second element 1, and so on.
+
+We can specify the elements’ values by indicating the first value:
+<pre>
+enum DayOfWeek : short
+{
+    Monday = 1,
+    Tuesday, // 2
+    Wednesday, // 3
+    Thursday, // 4
+    Friday, // 5
+    Saturday, // 6
+    Sunday // 7
+}
+</pre>
+We can also specify the values of all constants:
+<pre>
+enum YearCount
+{
+    Year = 1,
+    Decade = 10,
+    Century = 100,
+    Millenium = 1000
+}
+</pre>
+It’s possible for two constants to have the same underlying value. It’s also possible to assign the value of one constant to another:
+<pre>
+enum MusicGenre
+{
+    Classic = 1,
+    Rock = 2,
+    Alternative = 2,
+    Old = Classic // Old = 1
+}
+</pre>
+
+Example:    
+
+<pre>
+using System;
+
+namespace Enumerations
+{
+    enum DayOfWeek : short
+    {
+        Monday,
+        Tuesday,
+        Wednesday,
+        Thursday,
+        Friday,
+        Saturday,
+        Sunday
+    }
+
+    class Program
+    {
+        static void Main()
+        {
+            DayOfWeek currentDay = DayOfWeek.Wednesday;
+
+            Console.WriteLine($"Today is {(int)currentDay}");
+        }
+    }
+}
+</pre>
