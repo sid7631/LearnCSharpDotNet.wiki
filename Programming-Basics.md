@@ -56,3 +56,60 @@ After defining an array variable, we can create an array object and assign it to
 
 `string[] students = new string[10];`
 
+#### Common Type System
+Note that the type system is the same for all languages of the .NET family because it’s common across the languages. The so-called Common Type System (CTS) enables language interoperability in .NET. When we create a System.String object in C#, it’s essentially the same System.String object in Visual Basic and F#, although different aliases could exist in different languages.
+
+For example, string in C# is an alias for the System.String type, while int is an alias for System.Int32. Therefore, when we do something like this:
+
+`int myAge = 25;`    
+`System.Int32 yourAge = 30;`
+
+
+### Console I/O
+
+We’ve already worked with console input and output and written several statements that print to the console. This lesson provides several exercises for us to consolidate this knowledge.
+
+There are essentially two methods that are most important if we need to output to the console:
+
+The Console.Write() method prints to the console and keeps the cursor on the same line.
+The Console.WriteLine() method prints to the console and moves the cursor to the next line.
+
+<pre>
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        // Because the cursor stays on the same line, 
+        // we have the text printed on the same line
+        Console.Write("Hello");
+        Console.Write("World");
+    }
+}
+</pre>
+
+The primary disadvantage of Console.ReadLine() is that it reads the information and always returns a string object. Therefore, we can only assign it to a variable of the string type by default.
+
+What if we want to obtain the input of other types, like integers and decimals? .NET provides several methods that allow a programmer to convert a value of one type to a value of another type. We can obtain 5 (an int literal) from “5”(a string), for example.
+
+The Convert class has many methods to implement such conversions:
+
+The Convert.ToInt32() method converts to int.
+The Convert.ToDateTime() method converts to DateTime.
+The Convert.ToBoolean() method converts to bool.
+With the help of these methods, we can create an integer variable and store numeric input there.
+
+<pre>
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        string ageString = Console.ReadLine();
+        int age = Convert.ToInt32(ageString);
+        Console.WriteLine($"I am {age} years old");
+    }
+}
+</pre>
